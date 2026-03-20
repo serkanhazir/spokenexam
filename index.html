@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Speaking">
+<meta name="theme-color" content="#0f0f23">
+<title>Speaking Exam</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,system-ui,sans-serif;background:#0f0f23;color:#e0e0e0;min-height:100vh;-webkit-tap-highlight-color:transparent}
+input[type=number]{-webkit-appearance:none;-moz-appearance:textfield}
+.hd{background:rgba(0,0,0,.3);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.hd h1{font-size:18px;color:#fff}
+.hd small{font-size:10px;color:#777;display:block;font-family:monospace}
+.btn{border:none;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-r{background:linear-gradient(135deg,#e94560,#c23152)}
+.btn-g{background:linear-gradient(135deg,#0abf53,#088a3a)}
+.btn-s{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#ccc;font-weight:400;padding:8px 12px;font-size:12px}
+.sec{padding:10px 16px}
+.qbox{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;margin:4px 0;display:flex;align-items:center;gap:8px}
+.qbox label{font-family:monospace;font-size:12px;font-weight:700;color:#e94560;background:rgba(233,69,96,.1);padding:3px 8px;border-radius:6px}
+.qbox input{flex:1;background:none;border:none;color:#e0e0e0;font-size:14px;outline:none;font-family:inherit}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{padding:6px 4px;font-size:9px;font-weight:700;color:#777;font-family:monospace;border-bottom:1px solid rgba(255,255,255,.08);background:#0d0d20;text-transform:uppercase;text-align:center}
+.tbl th.l{text-align:left}
+.tbl td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.03);text-align:center;vertical-align:middle}
+.tbl td.l{text-align:left}
+.tbl .ni{background:none;border:none;color:#e0e0e0;font-size:12px;font-family:inherit;padding:3px 0;width:100%;outline:none}
+.tbl .si{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#fff;font-size:12px;font-family:monospace;padding:4px;width:46px;border-radius:6px;text-align:center;outline:none}
+.hide{display:none!important}
+.tabs{display:flex;gap:0;padding:0 16px;background:rgba(0,0,0,.25);border-bottom:1px solid rgba(255,255,255,.06);overflow-x:auto;-webkit-overflow-scrolling:touch;align-items:flex-end;padding-top:8px}
+.tabs .t{padding:7px 12px;border-radius:8px 8px 0 0;font-size:12px;color:#888;background:transparent;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs .t.on{color:#fff;font-weight:600;background:rgba(233,69,96,.12);border-bottom-color:#e94560}
+.tabs .cnt{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:8px;font-size:10px;font-family:monospace;margin-left:4px}
+.tabs .dx{color:#e94560;font-size:18px;padding:6px 10px;cursor:pointer;border-radius:8px 8px 0 0;border-bottom:2px solid transparent;-webkit-tap-highlight-color:rgba(233,69,96,.3);line-height:1}
+.tabs .dx:active{background:rgba(233,69,96,.2)}
+.tabs .add{padding:7px 12px;border:1px dashed rgba(255,255,255,.15);color:#666;border-radius:8px 8px 0 0;cursor:pointer;font-size:12px;white-space:nowrap;background:none;margin-left:4px}
+.lbl{padding:8px 16px;font-size:12px;font-weight:600;color:#999;font-family:monospace;display:flex;align-items:center;gap:8px}
+.lbl .line{flex:1;height:1px;background:rgba(255,255,255,.06)}
+.lbl.green{color:#0abf53}
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;font-family:monospace}
+.q0{background:rgba(233,69,96,.15);color:#e94560}
+.q1{background:rgba(62,193,211,.15);color:#3ec1d3}
+.cr{font-family:monospace;font-size:10px;color:#666}
+.sb{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px}
+.xb{background:none;border:none;color:#666;cursor:pointer;font-size:18px;padding:4px 8px;-webkit-tap-highlight-color:rgba(233,69,96,.3)}
+.ub{background:none;border:none;color:#e94560;cursor:pointer;font-size:11px;font-family:monospace;padding:4px 8px;-webkit-tap-highlight-color:rgba(233,69,96,.3)}
+.emp{text-align:center;padding:50px 20px;color:#888}
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
+.md{background:linear-gradient(145deg,#1e1e42,#161630);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;width:100%;max-width:440px}
+.md h2{font-size:17px;color:#fff;margin-bottom:10px}
+.md textarea{width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#e0e0e0;font-size:14px;font-family:inherit;padding:10px;outline:none;resize:vertical;line-height:1.6}
+.md .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.lot{text-align:center}
+.lot .sv{font-size:22px;font-weight:700;min-height:30px;display:flex;align-items:center;justify-content:center;color:#fff}
+.lot .sl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#888;font-family:monospace;margin-bottom:6px}
+.lot .box{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px;margin:8px 0}
+@keyframes sh{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pop{0%{transform:scale(0) rotateX(90deg);opacity:0}60%{transform:scale(1.08) rotateX(-5deg);opacity:1}100%{transform:scale(1) rotateX(0);opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(233,69,96,.2)}50%{box-shadow:0 0 40px rgba(233,69,96,.5),0 0 80px rgba(233,69,96,.15)}}
+@keyframes confDrop{0%{transform:translateY(0) rotate(0) scale(1);opacity:1}100%{transform:translateY(280px) rotate(540deg) scale(0);opacity:0}}
+@keyframes slideUp{0%{transform:translateY(20px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes dicePulse{0%,100%{transform:scale(1) rotate(0)}15%{transform:scale(1.3) rotate(-12deg)}30%{transform:scale(.9) rotate(8deg)}45%{transform:scale(1.2) rotate(-6deg)}60%{transform:scale(.95) rotate(4deg)}80%{transform:scale(1.1) rotate(-2deg)}}
+@keyframes diceBounce{0%{transform:scale(0) rotate(-180deg)}50%{transform:scale(1.4) rotate(10deg)}70%{transform:scale(.9) rotate(-5deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes diceFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.05)}}
+.dice-spin{display:inline-block;-webkit-animation:dicePulse .3s ease infinite;animation:dicePulse .3s ease infinite}
+.dice-done{display:inline-block;-webkit-animation:diceBounce .5s cubic-bezier(.2,.8,.3,1.2) both;animation:diceBounce .5s cubic-bezier(.2,.8,.3,1.2) both}
+.dice-glow{filter:drop-shadow(0 0 12px rgba(233,69,96,.6)) drop-shadow(0 0 30px rgba(233,69,96,.3));-webkit-animation:diceFloat 2s ease infinite;animation:diceFloat 2s ease infinite}
+.shpink{background:linear-gradient(90deg,#e94560,#f5a623,#ff6b9d,#e94560);background-size:300%;-webkit-animation:sh .6s linear infinite;animation:sh .6s linear infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.shblue{background:linear-gradient(90deg,#3ec1d3,#9b59b6,#667eea,#3ec1d3);background-size:300%;-webkit-animation:sh .6s linear infinite;animation:sh .6s linear infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.popin{-webkit-animation:pop .35s cubic-bezier(.2,.8,.3,1.2) both;animation:pop .35s cubic-bezier(.2,.8,.3,1.2) both;-webkit-text-fill-color:#fff}
+.lot.glow{-webkit-animation:glow 1.5s ease infinite;animation:glow 1.5s ease infinite}
+.conf{position:absolute;pointer-events:none;top:-8px}
+.lot-result .box{-webkit-animation:pulse 2s ease infinite;animation:pulse 2s ease infinite}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+
+<div class="hd">
+  <div><h1>&#127908; Speaking Exam</h1><small>Evaluation &amp; Random Picker</small></div>
+  <button class="btn btn-r" id="drawBtn">&#127922; Draw</button>
+</div>
+
+<!-- CLASS TABS -->
+
+<div class="tabs" id="tabBar"></div>
+
+<!-- QUESTIONS -->
+
+<div class="sec">
+  <div class="qbox"><label>Q1</label><input id="q0" value="Question 1"></div>
+  <div class="qbox"><label>Q2</label><input id="q1" value="Question 2"></div>
+</div>
+
+<!-- ACTIONS -->
+
+<div class="sec" style="display:flex;gap:6px;flex-wrap:wrap">
+  <button class="btn btn-s" id="pasteBtn">Paste Names</button>
+  <button class="btn btn-s" id="add35">+ 35</button>
+  <button class="btn btn-s" id="add1">+ 1</button>
+  <button class="btn btn-s" id="delAll" style="color:#e94560">Delete All</button>
+  <button class="btn btn-s hide" id="csvBtn" style="color:#0abf53">CSV</button>
+  <button class="btn btn-s hide" id="rptBtn" style="color:#0abf53">Report</button>
+</div>
+
+<!-- WAITING LABEL -->
+
+<div class="lbl" id="waitLbl">WAITING <span class="line"></span> <span id="waitCnt">0</span></div>
+
+<!-- WAITING TABLE -->
+
+<div class="sec" style="overflow-x:auto" id="waitSec">
+  <table class="tbl"><thead><tr><th style="width:30px">#</th><th class="l">Name</th><th style="width:30px"></th></tr></thead>
+  <tbody id="waitBody"></tbody></table>
+</div>
+
+<!-- DRAWN LABEL -->
+
+<div class="lbl green hide" id="drawnLbl">DRAWN <span class="line"></span> <span id="drawnCnt">0</span></div>
+
+<!-- DRAWN TABLE -->
+
+<div class="sec hide" style="overflow-x:auto" id="drawnSec">
+  <table class="tbl"><thead><tr>
+    <th style="width:30px">#</th><th class="l">Name</th><th>Question</th><th style="color:#e94560">Score</th>
+    <th>Pron</th><th>Flue</th><th>Gram</th><th>Voca</th><th>Cont</th>
+    <th style="color:#f5a623">Status</th><th></th>
+  </tr></thead>
+  <tbody id="drawnBody"></tbody></table>
+</div>
+
+<!-- EMPTY STATE -->
+
+<div class="emp" id="empState">&#128221;<br>No students yet<br><small>Paste names or add rows</small></div>
+
+<!-- PASTE MODAL -->
+
+<div class="ov hide" id="pasteOv">
+  <div class="md">
+    <h2>Paste Names</h2>
+    <textarea id="pasteTa" rows="8" placeholder="1. John Smith&#10;2. Jane Doe&#10;3. ..."></textarea>
+    <div class="btns">
+      <button class="btn btn-s" id="pasteCn">Cancel</button>
+      <button class="btn btn-r" id="pasteOk">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOTTERY MODAL -->
+
+<div class="ov hide" id="lotOv">
+  <div class="md lot" id="lotBox">
+    <div id="lotDice" class="dice-spin" style="font-size:42px;margin-bottom:4px">&#127922;</div>
+    <div id="lotTitle" style="font-size:20px;font-weight:700;color:#fff;margin-bottom:16px">Drawing...</div>
+    <div class="box"><div class="sl">Student</div><div class="sv shpink" id="lotN">...</div></div>
+    <div style="color:#e94560;margin:4px 0">&#10022;</div>
+    <div class="box"><div class="sl">Question</div><div class="sv shblue" id="lotQ">...</div></div>
+    <div class="hide" id="lotBtns" style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+      <button class="btn btn-g" id="lotOk">Confirm</button>
+      <button class="btn btn-r" id="lotRe">Redraw</button>
+      <button class="btn btn-s" id="lotCl">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT OVERLAY -->
+
+<div class="hide" id="rptOv" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:2000;overflow-y:auto;color:#222;font-family:-apple-system,sans-serif">
+  <div style="max-width:700px;margin:0 auto;padding:20px" id="rptContent"></div>
+</div>
+
+<script>
+var C = [{k:"pron",s:"Pron",w:.2},{k:"flu",s:"Flue",w:.2},{k:"gram",s:"Gram",w:.2},{k:"voc",s:"Voca",w:.2},{k:"cont",s:"Cont",w:.2}];
+var CFC = ["#e94560","#f5a623","#3ec1d3","#0abf53","#9b59b6","#fff"];
+var PASS = 50, DC = 0;
+function uid(){return Math.random().toString(36).substr(2,9)}
+function eCS(){var o={};for(var i=0;i<C.length;i++)o[C[i].k]=null;return o}
+function mkS(n){return{id:uid(),name:n,drawn:false,dq:null,dord:0,score:null,cs:eCS()}}
+function dist(t){if(t==null)return null;var s=parseFloat(t);if(isNaN(s))return null;var r={},rem=s;for(var i=0;i<C.length;i++){if(i===C.length-1){r[C[i].k]=Math.round(rem*10)/10}else{var b=s*C[i].w,v=(Math.random()-.5)*b*.3,val=Math.round((b+v)*10)/10;if(val<0)val=0;if(val>rem)val=rem;r[C[i].k]=val;rem-=val}}return r}
+function sCol(s){if(s==null)return"#555";if(s>=85)return"#0abf53";if(s>=70)return"#3ec1d3";if(s>=50)return"#f5a623";if(s>=30)return"#e94560";return"#ff2e63"}
+function sBg(s){if(s==null)return"transparent";if(s>=85)return"rgba(10,191,83,.12)";if(s>=70)return"rgba(62,193,211,.12)";if(s>=50)return"rgba(245,166,35,.12)";if(s>=30)return"rgba(233,69,96,.12)";return"rgba(255,46,99,.15)"}
+function sLb(s){if(s==null)return"";if(s>=85)return"Excellent";if(s>=70)return"Good";if(s>=50)return"Pass";if(s>=30)return"Weak";return"Very Weak"}
+
+var DATA = [{id:uid(),name:"Class 1",sts:[],qs:["Question 1","Question 2"]}];
+var AID = DATA[0].id;
+function gAC(){for(var i=0;i<DATA.length;i++){if(DATA[i].id===AID)return DATA[i]}return DATA[0]}
+function sav(){try{localStorage.setItem("spk9",JSON.stringify(DATA))}catch(e){}}
+try{var d=localStorage.getItem("spk9");if(d){var p=JSON.parse(d);if(p&&p.length){DATA=p;AID=DATA[0].id}}}catch(e){}
+(function(){var ac=gAC();for(var i=0;i<ac.sts.length;i++){if(ac.sts[i].drawn&&ac.sts[i].dord>DC)DC=ac.sts[i].dord}})();
+
+function render(){
+  var ac = gAC();
+
+  // Render tabs
+  var th = "";
+  for(var ci=0;ci<DATA.length;ci++){
+    var cls=DATA[ci], isA=cls.id===AID;
+    th+='<span class="t'+(isA?" on":"")+'" data-i="'+cls.id+'">'+cls.name+'<span class="cnt">'+cls.sts.length+'</span></span>';
+    if(DATA.length>1)th+='<span class="dx" data-d="'+cls.id+'">&#215;</span>';
+  }
+  th+='<span class="add" id="addCls">+ Class</span>';
+  document.getElementById("tabBar").innerHTML=th;
+
+  var ud=[], dr=[];
+  for(var i=0;i<ac.sts.length;i++){if(ac.sts[i].drawn)dr.push(ac.sts[i]);else ud.push(ac.sts[i])}
+  dr.sort(function(a,b){return(a.dord||0)-(b.dord||0)});
+  var canD=false,rem=0;
+  for(var i=0;i<ud.length;i++){if(ud[i].name.trim()){canD=true;rem++}}
+
+  // Update header
+  document.getElementById("drawBtn").style.opacity = canD ? "1" : ".4";
+  document.getElementById("drawBtn").innerHTML = "&#127922; Draw" + (rem>0?" ("+rem+" left)":"");
+
+  // Questions
+  document.getElementById("q0").value = ac.qs[0] || "";
+  document.getElementById("q1").value = ac.qs[1] || "";
+
+  // Show/hide sections
+  var hasAny = ac.sts.length > 0;
+  document.getElementById("empState").className = hasAny ? "emp hide" : "emp";
+  document.getElementById("waitLbl").className = ud.length > 0 ? "lbl" : "lbl hide";
+  document.getElementById("waitSec").className = ud.length > 0 ? "sec" : "sec hide";
+  document.getElementById("drawnLbl").className = dr.length > 0 ? "lbl green" : "lbl green hide";
+  document.getElementById("drawnSec").className = dr.length > 0 ? "sec" : "sec hide";
+  document.getElementById("csvBtn").className = dr.length > 0 ? "btn btn-s" : "btn btn-s hide";
+  document.getElementById("rptBtn").className = dr.length > 0 ? "btn btn-s" : "btn btn-s hide";
+  document.getElementById("waitCnt").textContent = ud.length;
+  document.getElementById("drawnCnt").textContent = dr.length;
+
+  // Build waiting rows
+  var wh = "";
+  for(var i=0;i<ud.length;i++){
+    wh += '<tr><td style="font-family:monospace;font-size:10px;color:#555">'+(i+1)+'</td>';
+    wh += '<td class="l"><input class="ni" data-i="'+ud[i].id+'" value="'+(ud[i].name||"").replace(/"/g,"&quot;")+'" placeholder="Name..."></td>';
+    wh += '<td><button class="xb" data-i="'+ud[i].id+'">x</button></td></tr>';
+  }
+  document.getElementById("waitBody").innerHTML = wh;
+
+  // Build drawn rows
+  var dh = "";
+  for(var i=0;i<dr.length;i++){
+    var s=dr[i], qi=s.dq, qt=ac.qs[qi]||("Q"+(qi+1));
+    var qcls = qi===0?"q0":"q1";
+    dh += '<tr><td style="font-family:monospace;font-size:10px;color:#555">'+(i+1)+'</td>';
+    dh += '<td class="l" style="font-weight:500">'+(s.name||"-")+'</td>';
+    dh += '<td><span class="badge '+qcls+'">Q'+(qi+1)+'</span></td>';
+    dh += '<td><input class="si sI" data-i="'+s.id+'" type="number" min="0" max="100" value="'+(s.score!=null?s.score:"")+'" placeholder="-"></td>';
+    for(var k=0;k<C.length;k++){var cv=s.cs[C[k].k];dh+='<td class="cr cv">'+(cv!=null?cv.toFixed(1):"-")+'</td>'}
+    dh += '<td><span class="sb" style="color:'+sCol(s.score)+';background:'+sBg(s.score)+'">'+sLb(s.score)+'</span></td>';
+    dh += '<td><button class="ub" data-i="'+s.id+'">Undo</button></td></tr>';
+  }
+  document.getElementById("drawnBody").innerHTML = dh;
+
+  // Rebind events
+  bind(ac, canD);
+}
+
+function find(id){var ac=gAC();for(var i=0;i<ac.sts.length;i++){if(ac.sts[i].id===id)return ac.sts[i]}return null}
+
+function bind(ac, canD){
+  // Question inputs
+  document.getElementById("q0").oninput = function(){ac.qs[0]=this.value;sav()};
+  document.getElementById("q1").oninput = function(){ac.qs[1]=this.value;sav()};
+
+  // Name inputs
+  var nis = document.getElementsByClassName("ni");
+  for(var i=0;i<nis.length;i++){(function(inp){inp.oninput=function(){var s=find(inp.getAttribute("data-i"));if(s){s.name=inp.value;sav()}}})(nis[i])}
+
+  // Score inputs
+  var sis = document.getElementsByClassName("sI");
+  for(var i=0;i<sis.length;i++){(function(inp){inp.oninput=function(){var s=find(inp.getAttribute("data-i"));if(!s)return;var nv=inp.value===""?null:Math.min(100,Math.max(0,parseFloat(inp.value)));s.score=nv;s.cs=dist(nv)||eCS();sav();var row=inp.parentNode.parentNode;var cvs=row.getElementsByClassName("cv");for(var k=0;k<C.length;k++){var v=s.cs[C[k].k];cvs[k].textContent=v!=null?v.toFixed(1):"-"}var sb=row.getElementsByClassName("sb")[0];if(sb){sb.textContent=sLb(nv);sb.style.color=sCol(nv);sb.style.background=sBg(nv)}}})(sis[i])}
+}
+
+// LOTTERY
+var spT = null;
+function openLot(){
+  var ac=gAC(), el=[];
+  for(var i=0;i<ac.sts.length;i++){if(!ac.sts[i].drawn&&ac.sts[i].name.trim())el.push(ac.sts[i])}
+  if(!el.length)return;
+
+  document.getElementById("lotOv").className = "ov";
+  document.getElementById("lotBtns").className = "hide";
+  var chS=null, chQ=null;
+
+  document.getElementById("lotOk").onclick = function(){chS.drawn=true;chS.dq=chQ;DC++;chS.dord=DC;sav();document.getElementById("lotOv").className="ov hide";render()};
+  document.getElementById("lotRe").onclick = function(){spin()};
+  document.getElementById("lotCl").onclick = function(){if(spT)clearTimeout(spT);if(diceT)clearInterval(diceT);document.getElementById("lotOv").className="ov hide"};
+
+  var diceT = null;
+  var FACES = ["\u2680","\u2681","\u2682","\u2683","\u2684","\u2685"];
+
+  function spin(){
+    if(spT)clearTimeout(spT);
+    if(diceT)clearInterval(diceT);
+    var lN=document.getElementById("lotN");
+    var lQ=document.getElementById("lotQ");
+    var lT=document.getElementById("lotTitle");
+    var lB=document.getElementById("lotBtns");
+    var lBx=document.getElementById("lotBox");
+    var lD=document.getElementById("lotDice");
+
+    lT.textContent="Drawing...";
+    lN.className="sv shpink"; lQ.className="sv shblue";
+    lB.className="hide"; lB.style.display="flex";
+    lBx.className="md lot";
+    // Dice spin - fast face cycling
+    lD.className="dice-spin";
+    lD.style.fontSize="48px";
+    var dfi=0;
+    diceT=setInterval(function(){dfi++;lD.textContent=FACES[dfi%6]},80);
+    // Remove old confetti
+    var olds=lBx.getElementsByClassName("conf");
+    while(olds.length>0)olds[0].parentNode.removeChild(olds[0]);
+
+    var nms=[];for(var i=0;i<el.length;i++)nms.push(el[i].name);
+    chS=el[Math.floor(Math.random()*el.length)];
+    chQ=Math.floor(Math.random()*ac.qs.length);
+    var tick=0,mx=22;
+
+    function step(){
+      var sp=30+(tick/mx)*(tick/mx)*180;
+      spT=setTimeout(function(){
+        tick++;
+        lN.textContent=nms[tick%nms.length];
+        lQ.textContent=ac.qs[tick%ac.qs.length];
+        if(tick>=mx){
+          // Stop dice cycling
+          if(diceT)clearInterval(diceT);
+          lD.textContent="\uD83C\uDFB2";
+          lD.className="dice-done dice-glow";
+          lD.style.fontSize="54px";
+          lN.textContent=chS.name;lN.className="sv popin";
+          lQ.textContent="Q"+(chQ+1)+": "+ac.qs[chQ];lQ.className="sv popin";
+          lT.textContent="Result!";
+          lBx.className="md lot glow lot-result";
+          lB.className="";lB.style.display="flex";
+          // Confetti burst
+          var colors=["#e94560","#f5a623","#3ec1d3","#0abf53","#9b59b6","#ff6b9d","#fff","#667eea"];
+          for(var j=0;j<28;j++){
+            var c=document.createElement("div");
+            c.className="conf";
+            var sz=4+Math.random()*8;
+            c.style.cssText="left:"+(Math.random()*100)+"%;width:"+sz+"px;height:"+sz+"px;border-radius:"+(Math.random()>.5?"50%":"2px")+";background:"+colors[Math.floor(Math.random()*colors.length)]+";-webkit-animation:confDrop "+(0.8+Math.random()*1.2)+"s cubic-bezier(.25,.46,.45,.94) "+(Math.random()*.3)+"s both;animation:confDrop "+(0.8+Math.random()*1.2)+"s cubic-bezier(.25,.46,.45,.94) "+(Math.random()*.3)+"s both";
+            lBx.appendChild(c);
+          }
+          return;
+        }
+        step();
+      },sp);
+    }
+    lN.textContent=nms[0];lQ.textContent=ac.qs[0];step();
+  }
+  spin();
+}
+
+// CSV
+function expCSV(cls){
+  var r=[],h=["#","Name","Question","Score"];for(var i=0;i<C.length;i++)h.push(C[i].s);h.push("Status");r.push(h.join(","));
+  var dr=[];for(var i=0;i<cls.sts.length;i++){if(cls.sts[i].drawn)dr.push(cls.sts[i])}
+  dr.sort(function(a,b){return(a.dord||0)-(b.dord||0)});
+  for(var i=0;i<dr.length;i++){var s=dr[i],qt=cls.qs[s.dq]||"";
+    var row=[i+1,'"'+s.name+'"','"Q'+(s.dq+1)+': '+qt+'"',s.score!=null?s.score:""];
+    for(var j=0;j<C.length;j++)row.push(s.cs[C[j].k]!=null?s.cs[C[j].k].toFixed(1):"");
+    row.push('"'+sLb(s.score)+'"');r.push(row.join(","))}
+  var bl=new Blob(["\uFEFF"+r.join("\n")],{type:"text/csv;charset=utf-8;"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=cls.name+"_speaking.csv";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+
+// REPORT
+function openRpt(cls){
+  var dr=[];for(var i=0;i<cls.sts.length;i++){if(cls.sts[i].drawn)dr.push(cls.sts[i])}
+  dr.sort(function(a,b){return(a.dord||0)-(b.dord||0)});
+  var sc=[];for(var i=0;i<dr.length;i++){if(dr[i].score!=null)sc.push(dr[i].score)}
+  var avg="-",hi="-",lo="-",pa=0,fa=0;
+  if(sc.length){var sm=0;hi=sc[0];lo=sc[0];for(var i=0;i<sc.length;i++){sm+=sc[i];if(sc[i]>hi)hi=sc[i];if(sc[i]<lo)lo=sc[i];if(sc[i]>=PASS)pa++;else fa++}avg=(sm/sc.length).toFixed(1);hi=parseFloat(hi).toFixed(1);lo=parseFloat(lo).toFixed(1)}
+  var ds=new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+  var h='<div style="display:flex;gap:8px;margin-bottom:16px"><button onclick="window.print()" style="padding:8px 16px;border-radius:8px;border:none;background:#1a1a3e;color:#fff;font-weight:600;cursor:pointer;font-family:inherit">Print</button><button id="rptCl2" style="padding:8px 16px;border-radius:8px;border:none;background:#eee;color:#555;cursor:pointer;font-family:inherit">Close</button></div>';
+  h+='<h1 style="font-size:18px;color:#1a1a3e;margin-bottom:16px">'+cls.name+' - Speaking Report</h1>';
+  h+='<p style="font-size:12px;color:#888;margin-bottom:16px">'+ds+' | Pass: '+PASS+' | Tested: '+dr.length+'/'+cls.sts.length+'</p>';
+  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">';
+  h+='<div style="background:#f8f8fc;border:1px solid #eee;border-radius:8px;padding:10px 14px;flex:1;min-width:60px;text-align:center"><div style="font-size:20px;font-weight:700">'+avg+'</div><div style="font-size:9px;color:#999">Avg</div></div>';
+  h+='<div style="background:#f8f8fc;border:1px solid #eee;border-radius:8px;padding:10px 14px;flex:1;min-width:60px;text-align:center"><div style="font-size:20px;font-weight:700;color:#0a8f3f">'+hi+'</div><div style="font-size:9px;color:#999">High</div></div>';
+  h+='<div style="background:#f8f8fc;border:1px solid #eee;border-radius:8px;padding:10px 14px;flex:1;min-width:60px;text-align:center"><div style="font-size:20px;font-weight:700;color:#e53935">'+lo+'</div><div style="font-size:9px;color:#999">Low</div></div>';
+  h+='<div style="background:#f8f8fc;border:1px solid #eee;border-radius:8px;padding:10px 14px;flex:1;min-width:60px;text-align:center"><div style="font-size:20px;font-weight:700;color:#0a8f3f">'+pa+'</div><div style="font-size:9px;color:#999">Pass</div></div>';
+  h+='<div style="background:#f8f8fc;border:1px solid #eee;border-radius:8px;padding:10px 14px;flex:1;min-width:60px;text-align:center"><div style="font-size:20px;font-weight:700;color:#e53935">'+fa+'</div><div style="font-size:9px;color:#999">Fail</div></div></div>';
+  h+='<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="background:#f0f0f5;padding:6px;border:1px solid #ddd;font-size:10px">#</th><th style="background:#f0f0f5;padding:6px;border:1px solid #ddd;font-size:10px;text-align:left">Name</th><th style="background:#f0f0f5;padding:6px;border:1px solid #ddd;font-size:10px">Q</th><th style="background:#f0f0f5;padding:6px;border:1px solid #ddd;font-size:10px">Score</th><th style="background:#f0f0f5;padding:6px;border:1px solid #ddd;font-size:10px">Status</th></tr></thead><tbody>';
+  for(var i=0;i<dr.length;i++){var s=dr[i],col=sCol(s.score),qt=cls.qs[s.dq]||"";
+    h+='<tr style="background:'+(i%2===0?"#fafafe":"#fff")+'"><td style="padding:6px;border:1px solid #eee;text-align:center">'+(i+1)+'</td><td style="padding:6px;border:1px solid #eee;text-align:left;font-weight:500">'+s.name+'</td><td style="padding:6px;border:1px solid #eee;text-align:center;font-size:10px">Q'+(s.dq+1)+'</td><td style="padding:6px;border:1px solid #eee;text-align:center;font-weight:700;color:'+col+'">'+(s.score!=null?s.score:"-")+'</td><td style="padding:6px;border:1px solid #eee;text-align:center;font-size:10px;color:'+col+'">'+sLb(s.score)+'</td></tr>'}
+  h+='</tbody></table>';
+  document.getElementById("rptContent").innerHTML=h;
+  document.getElementById("rptOv").className="";
+  document.getElementById("rptOv").style.display="block";
+  document.getElementById("rptCl2").onclick=function(){document.getElementById("rptOv").className="hide"};
+}
+
+// CLOSE OVERLAY ON BG CLICK
+document.getElementById("pasteOv").onclick=function(e){if(e.target===this)this.className="ov hide"};
+document.getElementById("lotOv").onclick=function(e){if(e.target===this){if(spT)clearTimeout(spT);this.className="ov hide"}};
+
+// ═══ GLOBAL EVENT DELEGATION ═══
+// One handler catches ALL clicks - most reliable on mobile Safari
+document.body.addEventListener("click", function(e){
+  var t = e.target;
+
+  // Draw button
+  if(t.id==="drawBtn"||t.parentNode&&t.parentNode.id==="drawBtn"){openLot();return}
+
+  // Tab switch
+  if(t.className&&t.className.indexOf("t ")!==-1||t.className==="t on"||t.className==="t"){
+    var tid=t.getAttribute("data-i");if(tid){AID=tid;render()}return;
+  }
+  // Tab count badge clicked (inside tab)
+  if(t.className==="cnt"&&t.parentNode){
+    var tid=t.parentNode.getAttribute("data-i");if(tid){AID=tid;render()}return;
+  }
+
+  // Delete class ×
+  if(t.className&&t.className.indexOf("dx")!==-1){
+    var did=t.getAttribute("data-d");
+    if(did){
+      var n=[];for(var j=0;j<DATA.length;j++){if(DATA[j].id!==did)n.push(DATA[j])}
+      if(n.length>0){DATA=n;if(AID===did)AID=DATA[0].id;sav();render()}
+    }
+    return;
+  }
+
+  // Add class
+  if(t.id==="addCls"){
+    var nc={id:uid(),name:"Class "+(DATA.length+1),sts:[],qs:["Question 1","Question 2"]};
+    DATA.push(nc);AID=nc.id;sav();render();return;
+  }
+
+  // Paste names
+  if(t.id==="pasteBtn"){document.getElementById("pasteOv").className="ov";document.getElementById("pasteTa").value="";setTimeout(function(){document.getElementById("pasteTa").focus()},100);return}
+  if(t.id==="pasteCn"){document.getElementById("pasteOv").className="ov hide";return}
+  if(t.id==="pasteOk"){
+    var ac=gAC();var lines=document.getElementById("pasteTa").value.split("\n");
+    for(var i=0;i<lines.length;i++){var nm=lines[i].replace(/^\d+[\.\)\-\s]*/,"").trim();if(nm)ac.sts.push(mkS(nm))}
+    sav();document.getElementById("pasteOv").className="ov hide";render();return;
+  }
+
+  // Add rows
+  if(t.id==="add35"){var ac=gAC();for(var i=0;i<35;i++)ac.sts.push(mkS(""));sav();render();return}
+  if(t.id==="add1"){var ac=gAC();ac.sts.push(mkS(""));sav();render();return}
+
+  // Delete all - NO confirm, just delete
+  if(t.id==="delAll"){var ac=gAC();ac.sts=[];sav();render();return}
+
+  // CSV & Report
+  if(t.id==="csvBtn"){expCSV(gAC());return}
+  if(t.id==="rptBtn"){openRpt(gAC());return}
+
+  // Delete student ×
+  if(t.className&&t.className.indexOf("xb")!==-1){
+    var sid=t.getAttribute("data-i");var ac=gAC();
+    var ns=[];for(var j=0;j<ac.sts.length;j++){if(ac.sts[j].id!==sid)ns.push(ac.sts[j])}
+    ac.sts=ns;sav();render();return;
+  }
+
+  // Undo drawn
+  if(t.className&&t.className.indexOf("ub")!==-1){
+    var sid=t.getAttribute("data-i");var s=find(sid);
+    if(s){s.drawn=false;s.dq=null;s.dord=0;s.score=null;s.cs=eCS();sav();render()}
+    return;
+  }
+}, false);
+
+// INIT
+render();
+</script>
+
+</body>
+</html>
